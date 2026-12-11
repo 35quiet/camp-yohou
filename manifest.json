@@ -1,0 +1,30 @@
+{
+ "name": "キャンプ予報",
+ "short_name": "キャンプ予報",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#14382a",
+ "theme_color": "#14382a",
+ "lang": "ja",
+ "description": "キャンプ場の天気・風・テントの向き",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
