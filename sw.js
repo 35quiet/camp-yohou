@@ -1,5 +1,5 @@
-/* キャンプ予報 スマホ版 Ver.0.34:画面の部品を端末に控えて、電波がなくても開けるようにする */
-const V="camp-v0.34",SHELL=["./","index.html","jp.json","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
+/* キャンプ予報 スマホ版 Ver.0.35:画面の部品を端末に控えて、電波がなくても開けるようにする */
+const V="camp-v0.35",SHELL=["./","index.html","jp.json","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("camp-v")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET")return;const u=new URL(q.url);

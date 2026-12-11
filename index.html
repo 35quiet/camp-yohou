@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14382a"/><path d="M8 37 24 11l16 26z" fill="#f26b2a"/><path d="M24 11 19 37h10z" fill="#132a1e"/><path d="M6 38h36" stroke="#e8f0ea" stroke-width="2.5" stroke-linecap="round"/><path d="M30 10c4-2 8-1 11 1M32 15c3-1 6-1 8 0" stroke="#8fd0ff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.34</span></h1>
+    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.35</span></h1>
   </div>
   <span class="src0" id="src0"><i></i><span>サンプル</span></span>
   <button class="ic" id="bSearch" data-tip="場所を検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -116,15 +116,11 @@ body.splitting,body.splitting *{cursor:col-resize!important;user-select:none!imp
 @keyframes ping2{from{transform:translate(-50%,50%) scale(.1);opacity:1}to{transform:translate(-50%,50%) scale(1.7);opacity:0}}
 .ring{position:absolute;z-index:1;pointer-events:none;overflow:visible;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .45s,transform .6s cubic-bezier(.3,1.3,.5,1)}
 /* 回転:地図の絵・印・円をまとめて回す(粒子は画面側で向きだけ回す) */
-.rot{position:absolute;inset:0;transform-origin:50% 50%;pointer-events:none}.rot>*{pointer-events:auto}#rot canvas,#rot2 .ring,#rot2 .mlay{pointer-events:none}
+.rot{position:absolute;inset:0;transform-origin:50% 50%;pointer-events:none}.rot>*{pointer-events:auto}#rot canvas,#rot2 .ring{pointer-events:none}
 #mks .mk{transform:translate(-50%,calc(-100% + 4px)) rotate(calc(var(--rot,0rad) * -1));transform-origin:50% calc(100% - 4px)}
 .ring text{transform-box:fill-box;transform-origin:center;rotate:calc(var(--rot,0rad) * -1)}
 .cmp{border:0;color:inherit;cursor:pointer;padding:0;transition:transform .2s}.cmp:hover{transform:scale(1.1)}
 .lcmp{position:relative;left:auto;top:auto;margin-left:auto;width:24px;height:24px;font-size:9px;background:var(--panel);color:var(--ink);flex:none;z-index:auto}.lcmp:hover{transform:none}.lcmp::before{border-left-width:3px;border-right-width:3px;border-bottom-width:5px;margin-left:-3px;top:1px}.cmp span{position:absolute;inset:0;display:grid;place-items:center}
-/* 地図の上の「おすすめの配置」:白丸(選んだ地点)を中心に、円や印より下に重ねる */
-.mlay{position:absolute;z-index:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5) 0,rgba(255,255,255,.32) 55%,rgba(255,255,255,0) 71%);
- opacity:0;transform:scale(.4);transition:opacity .3s,transform .5s cubic-bezier(.3,1.3,.5,1)}
-.mlay.on{opacity:1;transform:none}.mlay svg{display:block;width:100%;height:100%}
 .ring.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .ring circle{fill:none;stroke:#fff}.ring .r1{stroke-width:1.6;fill:rgba(242,107,42,.08);stroke:var(--acc)}.ring .r5{stroke-width:1;stroke-dasharray:4 4;opacity:.8}
 .ring .wave{fill:none;stroke:var(--acc);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -166,7 +162,7 @@ body.splitting,body.splitting *{cursor:col-resize!important;user-select:none!imp
 <div class="mapcol">
 <div class="map" id="map">
   <div class="rot" id="rot"><canvas id="cHeat"></canvas><canvas id="cLand"></canvas><canvas id="cIso"></canvas><canvas id="cArr"></canvas></div><canvas id="cPart"></canvas>
-  <div class="rot" id="rot2"><div class="mlay" id="mlay" aria-hidden="true"><svg id="mlaySvg" viewBox="-150 -150 300 300"></svg></div>
+  <div class="rot" id="rot2">
   <svg class="ring" id="ring" viewBox="-130 -130 260 260" aria-hidden="true"><circle r="100" class="wave"/><circle r="100" class="r1"/><circle r="50" class="r5"/><g class="tk2"><path d="M0.0 -94.0L0.0 -106.0"/><path d="M66.5 -66.5L75.0 -75.0"/><path d="M94.0 -0.0L106.0 -0.0"/><path d="M66.5 66.5L75.0 75.0"/><path d="M0.0 94.0L0.0 106.0"/><path d="M-66.5 66.5L-75.0 75.0"/><path d="M-94.0 0.0L-106.0 0.0"/><path d="M-66.5 -66.5L-75.0 -75.0"/></g><path d="M-100 0H100M0 -100V100" class="ax"/><text x="44" y="96" class="km k1" text-anchor="middle">1km</text><text x="22" y="47" class="km" text-anchor="middle">500m</text><text x="0.0" y="-112.0" text-anchor="middle" class="n">北</text><text x="82.0" y="-78.0" text-anchor="middle" class="">北東</text><text x="116.0" y="4.0" text-anchor="middle" class="">東</text><text x="82.0" y="86.0" text-anchor="middle" class="">南東</text><text x="0.0" y="120.0" text-anchor="middle" class="">南</text><text x="-82.0" y="86.0" text-anchor="middle" class="">南西</text><text x="-116.0" y="4.0" text-anchor="middle" class="">西</text><text x="-82.0" y="-78.0" text-anchor="middle" class="">北西</text></svg>
   <div id="mks"></div></div>
   <button class="cmp" id="cmp" data-tip="タップで北を上に戻す(2本指でひねる/Shift+ホイールで回転)">N</button>
@@ -182,7 +178,6 @@ body.splitting,body.splitting *{cursor:col-resize!important;user-select:none!imp
     <button class="ic on" data-t="iso" data-tip="等圧線と高気圧・低気圧"><svg viewBox="0 0 24 24"><path d="M4 12a8 5 0 1 0 16 0 8 5 0 1 0-16 0M8 12a4 2.4 0 1 0 8 0 4 2.4 0 1 0-8 0"/></svg></button>
     <button class="ic" data-t="terr" data-tip="地形の陰影(国土地理院)"><svg viewBox="0 0 24 24"><path d="M2 20 9 8l4 6 3-4 6 10z"/></svg></button>
     <button class="ic on" data-t="ring" data-tip="距離の円と方角(拡大したとき)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" stroke-dasharray="2 2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
-    <button class="ic on" data-t="mlay" data-tip="おすすめの配置を地図に表示(拡大したとき)"><svg viewBox="0 0 24 24"><path d="M3 19 10 7l7 12zM10 7v12M19 19v-3M17.5 16h3"/></svg></button>
     <hr>
     <button class="ic" id="bH" data-tip="風の高さ:地上10m"><small>10m</small></button>
   </div>
@@ -517,7 +512,7 @@ html.lock,html.lock body,html.lock .side{overflow:hidden!important;overscroll-be
 
 <script>
 {
-const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.34",ND=16,NH=ND*24,NREF=7;
+const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.35",ND=16,NH=ND*24,NREF=7;
 const DIR=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
 const dn=d=>DIR[Math.round(((d%360)+360)%360/22.5)%16];
 const WD=["日","月","火","水","木","金","土"],now0=new Date(),D0=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate());
@@ -569,7 +564,7 @@ const SCHEMA=[
   {k:"checkout",t:"チェックアウト(撤収完了)の時刻",type:"range",min:9,max:17,st:.5,f:v=>`${Math.floor(v)}:${v%1?"30":"00"}`,h:"camp"}]},
  {tab:"カード",custom:"cards"},{tab:"アプリ・保存",custom:"app"}];
 const CARDS={al:"注意する時間帯(強風・突風・雷)",night:"今夜の空と寝心地",pack:"撤収のおすすめ時間",wk:"16日間の予報",mg:"時間ごとの風と気温",lay:"おすすめの配置"};
-const DEF={sites:PRE,site:0,pn:1,ps:1,strong:6,gust:10,notify:true,fz:1,sheet:true,theme:"auto",sheetStart:"last",over:.35,dzIn:"max",dzBack:"prev",startPos:"last",upd:60,jma:true,sideW:null,m26:true,heatA:1,arrGap:52,tray:true,bag:0,wake:6,checkout:11,zeroMin:true,ext:true,isoStep:4,trail:.08,playSp:1,fireW:3,fireN:5,notifyH:48,order:["al","night","pack","wk","mg","lay"],hide:[],view:null,win:null,tmode:"hour",tent:"dome",layer:"wind",arr:true,part:true,mlay:true,ring:true,wk7:false,sheetSize:"n",iso:true,terr:false,hf:1,notified:[],fold:[]};
+const DEF={sites:PRE,site:0,pn:1,ps:1,strong:6,gust:10,notify:true,fz:1,sheet:true,theme:"auto",sheetStart:"last",over:.35,dzIn:"max",dzBack:"prev",startPos:"last",upd:60,jma:true,sideW:null,m26:true,heatA:1,arrGap:52,tray:true,bag:0,wake:6,checkout:11,zeroMin:true,ext:true,isoStep:4,trail:.08,playSp:1,fireW:3,fireN:5,notifyH:48,order:["al","night","pack","wk","mg","lay"],hide:[],view:null,win:null,tmode:"hour",tent:"dome",layer:"wind",arr:true,part:true,ring:true,wk7:false,sheetSize:"n",iso:true,terr:false,hf:1,notified:[],fold:[]};
 let CFG=JSON.parse(JSON.stringify(DEF));
 function fix(c){const o=JSON.parse(JSON.stringify(DEF));if(!c||typeof c!=="object")return o;
  if(Array.isArray(c.sites)){const s=c.sites.filter(x=>x&&typeof x.n==="string"&&isFinite(x.lon)&&isFinite(x.lat)).map(x=>({n:x.n.slice(0,30),lon:+x.lon,lat:+x.lat,plot:fixPlot(x.plot)}));if(s.length)o.sites=s}
@@ -577,7 +572,7 @@ function fix(c){const o=JSON.parse(JSON.stringify(DEF));if(!c||typeof c!=="objec
  if(Array.isArray(c.order)){const a=c.order.filter(x=>CARDS[x]);o.order=[...new Set([...a,...DEF.order])]}if(Array.isArray(c.hide))o.hide=c.hide.filter(x=>CARDS[x]);if(Array.isArray(c.fold))o.fold=c.fold.filter(x=>CARDS[x]);
  if(c.view&&isFinite(c.view.lon)&&isFinite(c.view.lat)&&isFinite(c.view.z))o.view={lon:+c.view.lon,lat:cl(+c.view.lat,-80,80),z:cl(+c.view.z,25,16000),r:isFinite(c.view.r)?+c.view.r:0};
  if(c.win&&["x","y","w","h"].every(k=>isFinite(c.win[k])))o.win={x:+c.win.x,y:+c.win.y,w:+c.win.w,h:+c.win.h};
- for(const k of["arr","part","iso","terr","mlay","ring","wk7"])if(typeof c[k]==="boolean")o[k]=c[k];
+ for(const k of["arr","part","iso","terr","ring","wk7"])if(typeof c[k]==="boolean")o[k]=c[k];
  if(["dome","pole","two","solo"].includes(c.tent))o.tent=c.tent;if(["wind","gust","temp","rain","radar"].includes(c.layer))o.layer=c.layer;
  if(c.hf===1||c.hf===.7)o.hf=c.hf;if(typeof c.sheet==="boolean")o.sheet=c.sheet;if(typeof c.tray==="boolean")o.tray=c.tray;if(Number.isInteger(c.site))o.site=cl(c.site,0,o.sites.length-1);if(Array.isArray(c.notified))o.notified=c.notified.filter(x=>typeof x==="string").slice(-50);o.sheetSize=c.sheetSize==="l"?"l":"n";if(isFinite(c.sideW)&&c.sideW)o.sideW=cl(Math.round(+c.sideW),240,3000);if(c.m26!==true)o.startPos="last";return o}
 function fixPlot(p){const o={w:10,d:10,road:180,trees:[]};if(!p)return o;if(isFinite(p.w))o.w=cl(Math.round(p.w),4,30);if(isFinite(p.d))o.d=cl(Math.round(p.d),4,30);if(isFinite(p.road))o.road=((Math.round(p.road/45)*45)%360+360)%360;
@@ -773,8 +768,7 @@ function railState(){document.querySelectorAll("#rail [data-l]").forEach(b=>b.cl
  $("bH").innerHTML=CFG.hf===1?"<small>10m</small>":"<small>地表</small>";$("bH").dataset.tip=CFG.hf===1?"風の高さ:地上10m(押すと地表付近)":"風の高さ:地表付近の推定(押すと地上10m)"}
 $("rail").addEventListener("click",e=>{const b=e.target.closest(".ic");if(!b)return;
  if(b.dataset.l){if((b.dataset.l==="radar")&&!APP.net){toast("雨雲レーダーは<b>アプリ版</b>で表示できます。いまは雨雲(予報)を表示します");CFG.layer="rain"}else CFG.layer=b.dataset.l;legend();drawHeat()}
- else if(b.dataset.t==="mlay"){CFG.mlay=!CFG.mlay;if(CFG.mlay)layout(false,true);mlayPos()}
- else if(b.dataset.t==="ring"){CFG.ring=!CFG.ring;ringPos()}
+  else if(b.dataset.t==="ring"){CFG.ring=!CFG.ring;ringPos()}
  else if(b.dataset.t){if(b.dataset.t==="terr"&&!APP.net){toast("地形の陰影は<b>アプリ版</b>で表示できます");return}CFG[b.dataset.t]=!CFG[b.dataset.t];if(b.dataset.t==="iso")drawIso();else if(b.dataset.t==="arr")drawArr();else drawHeat();tileSoon()}
  else if(b.id==="bH"){CFG.hf=CFG.hf===1?.7:1;redrawTime();site(true)}
  railState();save()});
@@ -807,10 +801,8 @@ $("fly").onclick=()=>flyTo(cur());
 $("del").onclick=()=>{if(CFG.sites.length<2){toast("最後の1か所は削除できません");return}const n=cur().n;CFG.sites.splice(CFG.site,1);CFG.site=0;save();fillSel();placeMk();site(true);toast(`「${esc(n)}」を削除しました`)};
 function placeMk(){if(GEO&&placeMk.last!==CFG.site){placeMk.last=CFG.site;requestAnimationFrame(drawArr)}$("mks").innerHTML=CFG.sites.map((s,i)=>{const[x,y]=toS(s.lon,s.lat);return `<button class="mk${i===CFG.site?" on":""}" data-i="${i}" data-tip="${esc(s.n)}" style="left:${x}px;top:${y}px"><b><i><svg viewBox="0 0 14 14"><path d="M7 1v12M3 9l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></b></button>`}).join("");updMk();ringPos()}
 /* 最大付近まで拡大したら、選んだキャンプ場の周りに半径1km・500mの円と方角 */
-function mlayPos(){const m=$("mlay"),s=cur();if(!s)return;const on=CFG.mlay&&V.z>=ZMAX*.08;m.classList.toggle("on",on);if(!on)return;
- const[x,y]=toS(s.lon,s.lat);m.style.left=x+"px";m.style.top=y+"px"}
 function ringPos(){const s=cur(),g=$("ring");if(!s)return;const r=V.z/111.32/Math.cos(s.lat*R),[x,y]=toS(s.lon,s.lat),on=CFG.ring&&V.z>=ZMAX*.45;
- g.classList.toggle("on",on);mlayPos();if(!on&&!g.style.width)return;const w=r*2.6;g.style.left=x+"px";g.style.top=y+"px";g.style.width=w+"px";g.style.height=w+"px"}
+ g.classList.toggle("on",on);if(!on&&!g.style.width)return;const w=r*2.6;g.style.left=x+"px";g.style.top=y+"px";g.style.width=w+"px";g.style.height=w+"px"}
 /* 印が重なったら、選んでいない方を小さく(名前と数値を隠す) */
 function declutter(){const ms=[...$("mks").querySelectorAll(".mk")];ms.forEach(m=>m.classList.remove("mini"));const sel=ms.find(m=>m.classList.contains("on")),kept=[];
  for(const m of [sel,...ms.filter(m=>m!==sel)].filter(Boolean)){const r=m.getBoundingClientRect();if(kept.some(k=>!(r.right<k.left-3||r.left>k.right+3||r.bottom<k.top-3||r.top>k.bottom+3)))m.classList.add("mini");else kept.push(r)}}
@@ -826,7 +818,7 @@ $("mks").addEventListener("click",e=>{const m=e.target.closest(".mk");if(!m)retu
  if(V.z>=zin*.9){flyTo(CFG.sites[i],back);S.zBack=0}else{S.zBack=V.z;flyTo(CFG.sites[i],zin)}});
 $("mks").addEventListener("dblclick",e=>e.preventDefault());
 /* 情報カードが開いていたら、カードの上の見える範囲の中央に寄せる */
-const sheetOff=()=>{const sh=$("sheet");if(!CFG.sheet||!sh)return 0;const h=sh.getBoundingClientRect().height+12;return h<V.H*.8?h/2:0};
+const sheetOff=()=>{const sh=$("sheet");if(!CFG.sheet||!sh||V.W<600)return 0;/* スマホ幅では白丸をそのまま真ん中に */const h=sh.getBoundingClientRect().height+12;return h<V.H*.8?h/2:0};
 let flyId=0;function flyTo(s,z){stopInertia();const id=++flyId,zt=z||V.z,a={lon:V.lon,y:V.y,z:V.z},b={lon:s.lon,y:my(s.lat)-sheetOff()/zt,z:zt},dur=z&&Math.abs(Math.log(z/V.z))>1.1?1200:700,t0=performance.now();const f=n=>{if(id!==flyId)return;const k=Math.min(1,(n-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;V.lon=lerp(a.lon,b.lon,e);V.y=lerp(a.y,b.y,e);V.z=a.z*Math.pow(b.z/a.z,e);fastView();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 $("addB").onclick=()=>{S.add=!S.add;map.classList.toggle("add",S.add);$("banner").classList.toggle("on",S.add);$("addB").classList.toggle("on",S.add)};
 let pend=null;function openDlg(lon,lat,name){pend={lon,lat};$("dlgP").textContent=`北緯${lat.toFixed(3)}° 東経${lon.toFixed(3)}°`;$("dlgN").value=name||"";$("dlg").classList.add("on");setTimeout(()=>$("dlgN").focus(),50)}
@@ -1030,7 +1022,7 @@ function layout(anim,onlyDraw){const s=cur();if(!s||!SER.length)return;const p=s
  const pos=(az,rr)=>[Math.sin(az*R)*rr,-Math.cos(az*R)*rr],[rx,ry]=pos(sn.az,124),[sx,sy]=pos(360-sn.az,124);
  g+=`<use href="#i-sun" x="${rx-10}" y="${ry-10}" width="20" height="20" data-tip="日の出 ${hm(sn.rise)}"/><text class="sunl" x="${rx}" y="${ry+17}" text-anchor="middle">出${hm(sn.rise)}</text><use href="#i-sun" x="${sx-10}" y="${sy-10}" width="20" height="20" opacity=".5"/><text class="sunl" x="${sx}" y="${sy+17}" text-anchor="middle">入${hm(sn.set)}</text>`;
  g+=`<g transform="translate(-140,104)"><path d="M0 0h${(5*sc).toFixed(1)}" stroke="var(--sub)" stroke-width="2"/><text class="lbl" x="0" y="-4">5m</text></g>`;
- $("lsvg").innerHTML=g;if(CFG.mlay)$("mlaySvg").innerHTML=g;if(onlyDraw)return;
+ $("lsvg").innerHTML=g;if(onlyDraw)return;
  /* 助言 */
  const up=dn(x.from),dw=dn(x.from+180),lv=lvl(x),W=[];
  const L=[`テントの<b>背面(短辺)を${up}</b>=風上へ、入口は<b>${dw}</b>=風下に`,`焚き火・グリルはテントの<b>${dw}側に約${fireGap}m</b>。火の粉と煙がテントに向かわない位置`,
