@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14382a"/><path d="M8 37 24 11l16 26z" fill="#f26b2a"/><path d="M24 11 19 37h10z" fill="#132a1e"/><path d="M6 38h36" stroke="#e8f0ea" stroke-width="2.5" stroke-linecap="round"/><path d="M30 10c4-2 8-1 11 1M32 15c3-1 6-1 8 0" stroke="#8fd0ff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.35</span></h1>
+    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.36</span></h1>
   </div>
   <span class="src0" id="src0"><i></i><span>サンプル</span></span>
   <button class="ic" id="bSearch" data-tip="場所を検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -90,7 +90,7 @@ body.splitting,body.splitting *{cursor:col-resize!important;user-select:none!imp
 .fzs{display:flex;gap:4px;margin-bottom:4px}.fzs button{flex:1;min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}.fzs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .mapcol{display:flex;flex-direction:column;background:var(--night);min-height:0}
 .map{position:relative;flex:1;overflow:hidden;touch-action:pan-x pan-y;cursor:grab;min-height:380px;color:#fff;-webkit-user-select:none;user-select:none}
-@media(max-width:900px){.map{height:62vh;flex:none}}
+@media(max-width:900px){.map{height:62vh;height:62svh;flex:none}}/* スマホ:スクロールでアドレスバーが出入りしても地図の高さを変えない */
 .map.add{cursor:crosshair}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 .rail{position:absolute;right:8px;top:8px;z-index:3;display:flex;flex-direction:column;gap:2px;background:var(--glass);border-radius:12px;padding:3px}
@@ -512,7 +512,7 @@ html.lock,html.lock body,html.lock .side{overflow:hidden!important;overscroll-be
 
 <script>
 {
-const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.35",ND=16,NH=ND*24,NREF=7;
+const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.36",ND=16,NH=ND*24,NREF=7;
 const DIR=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
 const dn=d=>DIR[Math.round(((d%360)+360)%360/22.5)%16];
 const WD=["日","月","火","水","木","金","土"],now0=new Date(),D0=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate());
