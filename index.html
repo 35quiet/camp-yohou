@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14382a"/><path d="M8 37 24 11l16 26z" fill="#f26b2a"/><path d="M24 11 19 37h10z" fill="#132a1e"/><path d="M6 38h36" stroke="#e8f0ea" stroke-width="2.5" stroke-linecap="round"/><path d="M30 10c4-2 8-1 11 1M32 15c3-1 6-1 8 0" stroke="#8fd0ff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.36</span></h1>
+    <h1>キャンプ予報<span class="ver" id="verL">Ver.0.37</span></h1>
   </div>
   <span class="src0" id="src0"><i></i><span>サンプル</span></span>
   <button class="ic" id="bSearch" data-tip="場所を検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -162,9 +162,10 @@ body.splitting,body.splitting *{cursor:col-resize!important;user-select:none!imp
 <div class="mapcol">
 <div class="map" id="map">
   <div class="rot" id="rot"><canvas id="cHeat"></canvas><canvas id="cLand"></canvas><canvas id="cIso"></canvas><canvas id="cArr"></canvas></div><canvas id="cPart"></canvas>
-  <div class="rot" id="rot2">
+  <div class="rot" id="rot2"><div class="qpin" id="qpin"><i></i></div>
   <svg class="ring" id="ring" viewBox="-130 -130 260 260" aria-hidden="true"><circle r="100" class="wave"/><circle r="100" class="r1"/><circle r="50" class="r5"/><g class="tk2"><path d="M0.0 -94.0L0.0 -106.0"/><path d="M66.5 -66.5L75.0 -75.0"/><path d="M94.0 -0.0L106.0 -0.0"/><path d="M66.5 66.5L75.0 75.0"/><path d="M0.0 94.0L0.0 106.0"/><path d="M-66.5 66.5L-75.0 75.0"/><path d="M-94.0 0.0L-106.0 0.0"/><path d="M-66.5 -66.5L-75.0 -75.0"/></g><path d="M-100 0H100M0 -100V100" class="ax"/><text x="44" y="96" class="km k1" text-anchor="middle">1km</text><text x="22" y="47" class="km" text-anchor="middle">500m</text><text x="0.0" y="-112.0" text-anchor="middle" class="n">北</text><text x="82.0" y="-78.0" text-anchor="middle" class="">北東</text><text x="116.0" y="4.0" text-anchor="middle" class="">東</text><text x="82.0" y="86.0" text-anchor="middle" class="">南東</text><text x="0.0" y="120.0" text-anchor="middle" class="">南</text><text x="-82.0" y="86.0" text-anchor="middle" class="">南西</text><text x="-116.0" y="4.0" text-anchor="middle" class="">西</text><text x="-82.0" y="-78.0" text-anchor="middle" class="">北西</text></svg>
   <div id="mks"></div></div>
+  <div class="qcard" id="qcard"><b id="qN"></b><span id="qW"></span><div class="qb"><button class="btn pri" id="qAdd">ここを登録</button><button class="ic" id="qX" data-tip="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
   <button class="cmp" id="cmp" data-tip="タップで北を上に戻す(2本指でひねる/Shift+ホイールで回転)">N</button>
   <div class="rail" id="rail">
     <button class="ic on" data-l="wind" data-tip="風速"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg></button>
@@ -482,6 +483,19 @@ html.lock,html.lock body,html.lock .side{overflow:hidden!important;overscroll-be
 .btn{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px;cursor:pointer}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .res{list-style:none;margin:8px 0 0;padding:0}
+.schF{display:flex;gap:6px}.schF input{flex:1;min-width:0}
+.res li{animation:rvIn .35s cubic-bezier(.2,.8,.2,1) both}.res li:nth-child(2){animation-delay:.03s}.res li:nth-child(3){animation-delay:.06s}.res li:nth-child(n+4){animation-delay:.09s}
+/* 検索した場所:地図のピンと上のカード */
+.qpin{position:absolute;z-index:3;width:0;height:0;display:none}.qpin.on{display:block}
+.qpin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#3b82f6;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);animation:qDrop .55s cubic-bezier(.3,1.5,.5,1) both}
+.qpin::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid #3b82f6;opacity:0;animation:qRip 1.8s ease-out .4s infinite}
+@keyframes qDrop{from{transform:translateY(-40px) scale(.6);opacity:0}}@keyframes qRip{from{transform:scale(.3);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.qcard{position:absolute;z-index:6;left:50%;top:52px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:calc(100% - 120px);
+ background:var(--card);color:var(--ink);border-radius:14px;padding:8px 8px 8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .25s,transform .4s cubic-bezier(.3,1.4,.5,1)}
+.qcard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.qcard b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.qcard span{font-size:12px;color:var(--sub);white-space:nowrap}
+.qcard .qb{display:flex;align-items:center;gap:4px;flex:none}.qcard .btn{padding:5px 10px;font-size:12px}.qcard .ic{width:30px;height:30px}
+@media(max-width:600px){.qcard{flex-wrap:wrap;max-width:calc(100% - 90px)}.qcard span{flex-basis:100%;order:2}}
 .res button{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:7px 2px;cursor:pointer;font-size:13px}
 .res small{display:block;color:var(--sub);font-size:11px}
 .set{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13px;margin-bottom:6px}
@@ -496,7 +510,7 @@ html.lock,html.lock body,html.lock .side{overflow:hidden!important;overscroll-be
 .kv{font-size:12px;color:var(--sub);margin:2px 0;word-break:break-all}.kv b{color:var(--ink)}
 </style>
 <div class="dlg" id="dlg"><form id="dlgF"><h3>キャンプ場を追加</h3><p id="dlgP"></p><input type="text" id="dlgN" placeholder="名前" maxlength="20" required><div class="row"><button type="button" class="btn" id="dlgC">やめる</button><button type="submit" class="btn pri">追加</button></div></form></div>
-<div class="dlg" id="sch"><div><h3>場所を検索<button class="ic" data-close data-tip="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3><form id="schF"><input type="search" id="schQ" placeholder="住所・地名・キャンプ場名"></form><p id="schM" style="margin-top:8px"></p><ul class="res" id="schR"></ul></div></div>
+<div class="dlg" id="sch"><div><h3>場所を検索<button class="ic" data-close data-tip="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3><form id="schF" class="schF"><input type="search" id="schQ" placeholder="住所・地名・キャンプ場名" enterkeyhint="search" autocomplete="off"><button class="btn pri" type="submit">検索</button></form><p id="schM" style="margin-top:8px"></p><ul class="res" id="schR"></ul></div></div>
 <div class="win" id="setW" role="dialog" aria-label="設定">
   <div class="wbar" id="wbar"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><b>設定</b><span>ドラッグで移動・右下で大きさ変更</span><button class="ic" id="wClose" data-tip="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="wbody"><nav class="wtabs" id="wtabs"></nav><div class="wpane" id="wpane"></div></div>
@@ -512,7 +526,7 @@ html.lock,html.lock body,html.lock .side{overflow:hidden!important;overscroll-be
 
 <script>
 {
-const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.36",ND=16,NH=ND*24,NREF=7;
+const $=id=>document.getElementById(id),R=Math.PI/180,VER="0.37",ND=16,NH=ND*24,NREF=7;
 const DIR=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
 const dn=d=>DIR[Math.round(((d%360)+360)%360/22.5)%16];
 const WD=["日","月","火","水","木","金","土"],now0=new Date(),D0=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate());
@@ -801,7 +815,8 @@ $("fly").onclick=()=>flyTo(cur());
 $("del").onclick=()=>{if(CFG.sites.length<2){toast("最後の1か所は削除できません");return}const n=cur().n;CFG.sites.splice(CFG.site,1);CFG.site=0;save();fillSel();placeMk();site(true);toast(`「${esc(n)}」を削除しました`)};
 function placeMk(){if(GEO&&placeMk.last!==CFG.site){placeMk.last=CFG.site;requestAnimationFrame(drawArr)}$("mks").innerHTML=CFG.sites.map((s,i)=>{const[x,y]=toS(s.lon,s.lat);return `<button class="mk${i===CFG.site?" on":""}" data-i="${i}" data-tip="${esc(s.n)}" style="left:${x}px;top:${y}px"><b><i><svg viewBox="0 0 14 14"><path d="M7 1v12M3 9l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></b></button>`}).join("");updMk();ringPos()}
 /* 最大付近まで拡大したら、選んだキャンプ場の周りに半径1km・500mの円と方角 */
-function ringPos(){const s=cur(),g=$("ring");if(!s)return;const r=V.z/111.32/Math.cos(s.lat*R),[x,y]=toS(s.lon,s.lat),on=CFG.ring&&V.z>=ZMAX*.45;
+function qPos(){if(!QP)return;const[x,y]=toS(QP.lon,QP.lat),e=$("qpin");e.style.left=x+"px";e.style.top=y+"px"}
+function ringPos(){qPos();const s=cur(),g=$("ring");if(!s)return;const r=V.z/111.32/Math.cos(s.lat*R),[x,y]=toS(s.lon,s.lat),on=CFG.ring&&V.z>=ZMAX*.45;
  g.classList.toggle("on",on);if(!on&&!g.style.width)return;const w=r*2.6;g.style.left=x+"px";g.style.top=y+"px";g.style.width=w+"px";g.style.height=w+"px"}
 /* 印が重なったら、選んでいない方を小さく(名前と数値を隠す) */
 function declutter(){const ms=[...$("mks").querySelectorAll(".mk")];ms.forEach(m=>m.classList.remove("mini"));const sel=ms.find(m=>m.classList.contains("on")),kept=[];
@@ -828,15 +843,22 @@ $("dlgF").onsubmit=e=>{e.preventDefault();const n=$("dlgN").value.trim();if(!n||
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.classList.remove("on")}));
 
 /* ===== 場所の検索(アプリ版は国土地理院の地名検索) ===== */
-$("bSearch").onclick=()=>{$("sch").classList.add("on");$("schM").textContent=APP.net?"住所・地名で探せます(国土地理院)":"ブラウザ版は登録済みの場所だけ探せます。住所・地名検索はアプリ版で使えます";$("schR").innerHTML="";setTimeout(()=>$("schQ").focus(),50)};
+$("bSearch").onclick=()=>{$("sch").classList.add("on");$("schM").textContent=APP.net?"住所・地名を入れると、地図に表示します(国土地理院)":"ブラウザ版は登録済みの場所だけ探せます。住所・地名検索はPC版・スマホ版で使えます";$("schR").innerHTML="";setTimeout(()=>{$("schQ").focus();$("schQ").select()},50)};
+/* 入力が止まったら自動で探す */
+let schT=0;$("schQ").addEventListener("input",()=>{clearTimeout(schT);if($("schQ").value.trim().length>=2)schT=setTimeout(()=>$("schF").requestSubmit(),600)});
+/* 検索した場所を地図に表示(青いピン+上のカード。登録は任意) */
+let QP=null;function qShow(p){QP=p;$("qN").textContent=p.n;$("qpin").classList.remove("on");void $("qpin").offsetWidth;$("qpin").classList.add("on");$("qcard").classList.add("on");qUpd();ringPos()}
+function qUpd(){if(!QP)return;const f=F(QP.lon,QP.lat,S.T,inPoly(QP.lon,QP.lat));$("qW").textContent=`${dn(f.from)} ${(f.ws*CFG.hf).toFixed(1)}m/s・${Math.round(f.t)}°`}
+function qHide(){QP=null;$("qpin").classList.remove("on");$("qcard").classList.remove("on")}
+$("qX").onclick=qHide;$("qAdd").onclick=()=>{if(!QP)return;const p=QP;qHide();openDlg(p.lon,p.lat,p.n.slice(0,20))};
 $("schF").onsubmit=async e=>{e.preventDefault();const q=$("schQ").value.trim();if(!q)return;const R2=$("schR");
  const own=CFG.sites.map((s,i)=>({s,i})).filter(o=>o.s.n.includes(q));let html=own.map(o=>`<li><button data-own="${o.i}">${esc(o.s.n)}<small>登録済み</small></button></li>`).join("");
  if(APP.net){$("schM").textContent="検索中…";try{const j=JSON.parse(await APP.get("https://msearch.gsi.go.jp/address-search/AddressSearch?q="+encodeURIComponent(q),"utf8","gsi.json"));
-  html+=j.slice(0,12).map(r=>{const[lon,lat]=r.geometry.coordinates;return `<li><button data-lon="${+lon}" data-lat="${+lat}" data-n="${esc(r.properties.title)}">${esc(r.properties.title)}<small>北緯${(+lat).toFixed(3)} 東経${(+lon).toFixed(3)}</small></button></li>`}).join("");$("schM").textContent=j.length?"選ぶと地図で確認して追加できます":"見つかりませんでした"}catch(err){$("schM").textContent="検索できませんでした";APP.log("search "+err.message)}}
+  html+=j.slice(0,12).map(r=>{const[lon,lat]=r.geometry.coordinates;return `<li><button data-lon="${+lon}" data-lat="${+lat}" data-n="${esc(r.properties.title)}">${esc(r.properties.title)}<small>北緯${(+lat).toFixed(3)} 東経${(+lon).toFixed(3)}</small></button></li>`}).join("");$("schM").textContent=j.length?"選ぶと地図に表示します(登録は表示後に選べます)":"見つかりませんでした"}catch(err){$("schM").textContent="検索できませんでした";APP.log("search "+err.message)}}
  else if(!own.length)$("schM").textContent="登録済みの場所に見つかりませんでした(住所検索はアプリ版で使えます)";R2.innerHTML=html};
 $("schR").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("sch").classList.remove("on");
  if(b.dataset.own){CFG.site=+b.dataset.own;$("sel").value=CFG.site;save();placeMk();site(true);flyTo(cur())}
- else{const lon=+b.dataset.lon,lat=+b.dataset.lat;flyTo({lon,lat},Math.max(V.z,400));openDlg(lon,lat,b.dataset.n.slice(0,20))}};
+ else{const lon=+b.dataset.lon,lat=+b.dataset.lat;qShow({lon,lat,n:b.dataset.n});flyTo({lon,lat},Math.max(V.z,ZMAX/4))}};
 
 /* ===== 太陽 ===== */
 function sun(lat,lon,date){const N=Math.round((date-new Date(date.getFullYear(),0,0))/864e5),d=-23.44*Math.cos(2*Math.PI/365*(N+10))*R,B=2*Math.PI/365*(N-81),E=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),p=lat*R,h0=-.833*R;
@@ -859,7 +881,7 @@ const prob=r=>Math.round(Math.min(90,100*(1-Math.exp(-r*.55))+(r>.05?10:0))/10)*
 const lvl=x=>{const s=x.ws*.7,g=x.gust*.7;return s<CFG.fireW&&g<CFG.fireW+2?0:s<CFG.fireN&&g<CFG.fireN+3?1:2};
 const skey=s=>s.lon.toFixed(3)+","+s.lat.toFixed(3);
 function icon(x,T,sn){if(x.rain>=.5)return x.t<=1?"snow":"rain";if(prob(x.rain)>=30)return"cloud";const h=T%24;return h<sn.rise||h>sn.set?"moon":"sun"}
-function site(full){const s=cur();if(!s)return;if(s.land===undefined)s.land=inPoly(s.lon,s.lat);const key=skey(s)+(PTS[skey(s)]?"r":"")+(GRID?"g":"");
+function site(full){const s=cur();if(!s)return;qUpd();if(s.land===undefined)s.land=inPoly(s.lon,s.lat);const key=skey(s)+(PTS[skey(s)]?"r":"")+(GRID?"g":"");
  if(curKey!==key||full){SER=PTS[skey(s)]||Array.from({length:NH},(_,T)=>F(s.lon,s.lat,T,s.land));curKey=key;sdots&&setTimeout(sdots);
   jmaUI();if(APP.jma&&CFG.jma){const j=JMA[skey(s)];if(!j||!j.wait&&Date.now()-j.t>6e5)APP.jma()}$("coord").textContent=`北緯${s.lat.toFixed(3)}° 東経${s.lon.toFixed(3)}° ・${PTS[skey(s)]?"この地点の予報":GRID?"格子から補間":"サンプル"}`;week();alerts();curDay=-1;plotUI();campKey="";setTimeout(bandsUI);setTimeout(sdots)}
  const x=atT(SER,S.T),sn=sun(s.lat,s.lon,dayOf(S.T));
